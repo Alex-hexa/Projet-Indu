@@ -21,6 +21,8 @@ COPY . .
 
 # Script de démarrage : installe les dépendances si besoin, puis lance le serveur
 COPY --chmod=755 docker-entrypoint.sh /usr/local/bin/docker-entrypoint
+# Retire les fins de ligne Windows (CRLF) si le projet a été cloné sous Windows
+RUN sed -i 's/\r$//' /usr/local/bin/docker-entrypoint
 ENTRYPOINT ["docker-entrypoint"]
 
 EXPOSE 80
