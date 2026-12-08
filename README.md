@@ -37,7 +37,7 @@ docker compose up --build
 docker compose exec backend composer require symfony/orm-pack
 docker compose exec backend composer require --dev symfony/maker-bundle
 ```
-#### Dans backend/config/packages/doctrine.yaml, ajoute cette ligne sous dbal: :
+#### Dans backend/config/packages/doctrine.yaml, ajoute cette ligne sous dbal (si il n'y est pas déjà) :
 ```
 schema_filter: ~^[^.]+$~
 ```
